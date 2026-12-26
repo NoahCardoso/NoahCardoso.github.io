@@ -80,9 +80,21 @@ textarea:focus-visible, #code:focus-visible { outline-offset: -3px; }
 #code { color: var(--soft); }
 #code b { color: #fff; }
 #code i { font-style: normal; color: var(--muted); }
-#error { flex: 1; padding: 1.5rem 1rem; color: var(--error); font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.4; max-width: none; overflow-wrap: anywhere; }
+#error { flex: 1; padding: 1.5rem 1rem; }
+#reason { color: var(--error); font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.4; max-width: none; overflow-wrap: anywhere; }
+.presets span { color: var(--muted); padding-block: .3rem; }
+.presets button { text-align: left; text-decoration: underline dotted; text-underline-offset: .3em; color: var(--soft); }
+.presets button[aria-pressed=true] { text-decoration: none; color: var(--text); }
 #error[hidden], #code[hidden], .files[hidden] { display: none; }
 .demo .note { margin-top: .9rem; max-width: none; }
+
+/* ChitChat and layers */
+.chat .two { margin-top: 1.75rem; }
+.layers { padding-block: clamp(4rem, 9vw, 8rem); }
+.layers dl { margin-top: 2.5rem; font-size: 1rem; }
+.layers dl div { grid-template-columns: 15rem 1fr; gap: .25rem clamp(2rem, 6vw, 6rem); padding-block: 1.4rem; }
+.layers dt { color: var(--text); font-weight: 700; font-size: 1.125rem; }
+.layers dd { color: var(--soft); max-width: 62ch; }
 
 /* Why me */
 .why { background: #fff; color: #000; padding-block: clamp(4rem, 9vw, 8rem); }
@@ -90,7 +102,6 @@ textarea:focus-visible, #code:focus-visible { outline-offset: -3px; }
 .why h2 { position: sticky; top: 2rem; font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.06; }
 .why h3 { margin: 2.5rem 0 .5rem; font-size: 1.25rem; }
 .lead { font-size: 1.25rem; line-height: 1.55; }
-.kicker { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #000; font-size: 1.25rem; }
 
 /* Work */
 .work { padding-block: clamp(4rem, 9vw, 8rem); }
@@ -99,28 +110,8 @@ textarea:focus-visible, #code:focus-visible { outline-offset: -3px; }
 .ats { display: grid; grid-template-columns: repeat(15, 1fr); font-size: clamp(1.1rem, 3vw, 2.35rem); line-height: 1.45; color: #5e5e5e; text-align: center; }
 .ats .reply { color: #fff; font-weight: 700; }
 .ats .job { background: #fff; color: #000; font-weight: 700; }
-article { margin-top: clamp(4rem, 8vw, 6.5rem); }
-article h3 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); line-height: 1.2; letter-spacing: -.035em; margin-bottom: 1.5rem; }
 .two { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem clamp(2rem, 6vw, 6rem); }
-.week { display: grid; grid-template-columns: 5rem 1fr; align-items: center; }
-.week > span { font-size: .875rem; color: var(--muted); }
-.week > div { display: flex; flex-wrap: wrap; }
-.sq { width: 20px; height: 26px; padding: 5px 2px 5px 0; }
-.sq::before { content: ""; display: block; width: 100%; height: 100%; background: #8a8a8a; border: 2px solid #8a8a8a; }
-.sq.wip::before { background: none; }
-.sq:hover::before, .sq[aria-pressed=true]::before { background: #fff; border-color: #fff; }
-.sq:focus-visible { outline-offset: -1px; }
-#commit { margin-top: 1rem; min-height: 5em; padding-top: .9rem; border-top: 1px solid var(--line); }
-#commit q { display: block; font-weight: 700; quotes: none; overflow-wrap: anywhere; }
-#commit span, #commit a { font-size: .875rem; color: var(--muted); }
-.log .note { margin-top: .75rem; }
-.fix { display: grid; grid-template-columns: 5fr 7fr; gap: 1.25rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: 3.5rem; }
-.fix code { font-weight: 700; }
-.diff { padding: 1.1rem 1.25rem; border: 1px solid var(--line); overflow-x: auto; font: 400 .9375rem/1.8 "Space Mono", ui-monospace, monospace; }
-.diff del, .diff ins { text-decoration: none; display: block; width: max-content; min-width: 100%; }
-.diff del { color: var(--muted); }
-.diff ins { font-weight: 700; }
-.chat img { display: block; width: 100%; height: auto; margin-bottom: 1.5rem; }
+.chat img { display: block; width: 100%; height: auto; margin: 1.5rem 0; }
 .chat .two { grid-template-columns: 7fr 5fr; }
 .chat .two p + p { margin: 0; }
 .chat .note { margin-top: .9rem; max-width: none; }
@@ -170,8 +161,10 @@ li div p { color: var(--soft); }
 .contact p:last-child { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 
 @media (max-width: 820px) {
-  .hero, .intro-grid, .demo-head, .machine, .why-grid, .emails, .two, .chat .two, .fix, li { grid-template-columns: minmax(0, 1fr); }
+  .hero, .intro-grid, .demo-head, .machine, .why-grid, .emails, .two, .chat .two, li { grid-template-columns: minmax(0, 1fr); }
+  .presets span { flex-basis: 100%; }
   .hero img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 12%; }
+  .layers dl div { grid-template-columns: minmax(0, 1fr); }
   .machine { height: auto; grid-template-rows: auto auto; }
   .pane + .pane { border-left: 0; border-top: 2px solid var(--text); }
   textarea { height: 29rem; flex: none; }
@@ -184,10 +177,9 @@ li div p { color: var(--soft); }
   .screen + .screen, .server { border-left: 0; border-top: 2px solid var(--text); }
 }
 @media (min-width: 821px) { .files { flex-wrap: wrap; gap: 0 1.25rem; } }
-@media (pointer: coarse) { .sq { width: 24px; } }
-@media (max-width: 480px) { .diff { font-size: .72rem; padding-inline: .6rem; } .week { grid-template-columns: 4.2rem 1fr; } nav { gap: 0 1.1rem; } }
+@media (max-width: 480px) { nav { gap: 0 1.1rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dots i { animation: none; } }
 @media print {
   :root { color-scheme: light; --bg: #fff; --text: #000; --soft: #222; --muted: #555; --line: #bbb; }
-  .demo, .log, .ats, .chat-demo, nav, .button { display: none; }
+  .demo, .ats, .chat-demo, nav, .button { display: none; }
 }

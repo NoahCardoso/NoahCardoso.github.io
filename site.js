@@ -70,7 +70,7 @@ ${extra}`;
 
     code.hidden = files.hidden = !out;
     error.hidden = !!out;
-    error.textContent = message;
+    $('reason').textContent = message;
     if (!out) { tally.textContent = 'Nothing generated.'; return; }
 
     if (open >= out.length) open = 0;
@@ -110,50 +110,4 @@ ${extra}`;
   const replies = [4, 17, 23, 38, 41, 52], job = 38;
   for (let i = 0; i < 60; i++)
     $('ats').append(el('span', i === job ? 'job' : replies.includes(i) ? 'reply' : '', '@'));
-
-  // ---- Drasil commits, one row per week ----
-  const day = s => new Date(s + 'T12:00:00');
-  const fmt = (d, o) => d.toLocaleDateString('en-CA', o);
-  const weeks = new Map();
-  for (const c of COMMITS) {
-    const d = day(c[1]);
-    d.setDate(d.getDate() - (d.getDay() + 6) % 7);
-    const k = d.toDateString();
-    if (!weeks.has(k)) weeks.set(k, []);
-    weeks.get(k).push(c);
-  }
-  const squares = [];
-  let pinned = false; // a click keeps the commit on screen so its link can be reached
-  function show(i, focus) {
-    squares.forEach((s, j) => { s.b.setAttribute('aria-pressed', i === j); s.b.tabIndex = i === j ? 0 : -1; });
-    const { b, c: [hash, date, msg] } = squares[i];
-    if (focus) b.focus();
-    const link = el('a', '', hash.slice(0, 7));
-    link.href = `https://github.com/JacquesCarette/Drasil/commit/${hash}`;
-    const meta = el('span', '', fmt(day(date), { month: 'long', day: 'numeric', year: 'numeric' }) + ', ');
-    $('commit').replaceChildren(el('q', '', msg), meta, link);
-  }
-  for (const [k, list] of weeks) {
-    const row = el('div', 'week'), cells = el('div');
-    row.append(el('span', '', fmt(new Date(k), { month: 'short', day: 'numeric' })), cells);
-    for (const c of list) {
-      const i = squares.length;
-      const b = el('button', 'sq' + (/\bWIP\b/.test(c[2]) ? ' wip' : ''));
-      b.type = 'button';
-      b.setAttribute('aria-label', `${c[1]}: ${c[2]}`);
-      b.onclick = () => { pinned = true; show(i); };
-      b.onpointerenter = e => { if (!pinned && e.pointerType === 'mouse') show(i); };
-      squares.push({ b, c });
-      cells.append(b);
-    }
-    $('weeks').append(row);
-  }
-  $('weeks').addEventListener('keydown', e => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const now = squares.findIndex(s => s.b.tabIndex === 0);
-    show(Math.min(squares.length - 1, Math.max(0, now + step)), true);
-  });
-  show(Math.max(0, COMMITS.findIndex(c => c[2].startsWith('Finally we can'))));
 }

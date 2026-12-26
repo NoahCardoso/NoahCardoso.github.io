@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noah Cardoso, software engineering student</title>
-<meta name="description" content="Noah Cardoso is a McMaster software engineering student with a year of co-op behind him, looking for a software job for summer 2027.">
+<title>Noah Cardoso, full stack developer</title>
+<meta name="description" content="Noah Cardoso is a full stack developer and McMaster software engineering student with a year of co-op behind him, looking for a job for summer 2027.">
 <link rel="canonical" href="https://noahcardoso.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://noahcardoso.github.io/">
 <meta property="og:title" content="Noah Cardoso">
-<meta property="og:description" content="I've worked on two code generators, and I still think you should hire me.">
+<meta property="og:description" content="I build web apps, from the database to the button you click.">
 <meta property="og:image" content="https://noahcardoso.github.io/images/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/space-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<noscript><style>.presets, .machine, .demo .note, .ats, .log, .chat-demo { display: none; }</style></noscript>
+<noscript><style>.presets, .machine, .demo .note, .ats, .chat-demo { display: none; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,9 +23,9 @@
 <header class="wrap">
   <a class="logo" href="#main">noah cardoso</a>
   <nav aria-label="Main">
+    <a href="#projects">Projects</a>
     <a href="#why">Why me</a>
     <a href="#experience">Experience</a>
-    <a href="#work">Work</a>
     <a href="resume.pdf">Resume</a>
   </nav>
 </header>
@@ -35,20 +35,20 @@
 <!-- INTRO -->
 <section class="intro wrap">
   <div class="hero">
-    <h1>I've worked on two code generators, and I still think you should hire me.</h1>
+    <h1>I build web apps, from the database to the button you click.</h1>
     <img src="images/noah.webp" width="880" height="1100" alt="Noah Cardoso, smiling, in a white polo shirt in front of a wall of green branches.">
   </div>
   <div class="intro-grid">
     <div>
-      <p>I'm Noah Cardoso, a software engineering student at McMaster. In August I finished a year of co-op at Pillar To Post. I started in testing, then moved to building Django features. One of my scripts took a check that ate several days a month and got it down to minutes.</p>
-      <p>I'm looking for a software job for summer 2027.</p>
+      <p>I'm Noah Cardoso, a full stack developer studying software engineering at McMaster. In August I finished a year of co-op at Pillar To Post, where I took features from the first conversation with the people who needed them through to release.</p>
+      <p>I'm looking for a software job for summer 2027. I'm also interested in entrepreneurship, so a small team where everyone does a bit of everything sounds great to me.</p>
       <p class="actions">
         <a class="button" href="mailto:ncardoso20@outlook.com">Email me</a>
         <a class="button quiet" href="resume.pdf">Open my resume</a>
       </p>
     </div>
     <dl>
-      <div><dt>Most used</dt><dd>Python, Django, Java, Spring Boot, JavaScript, React, SQL</dd></div>
+      <div><dt>Most used</dt><dd>React, JavaScript, Python, Django, Node, Java, PostgreSQL</dd></div>
       <div><dt>School</dt><dd>B.Eng. at McMaster, graduating spring 2028. Dean's Honour List.</dd></div>
       <div><dt>Based in</dt><dd>Hamilton, Ontario</dd></div>
       <div><dt>Elsewhere</dt><dd><a href="https://github.com/NoahCardoso">GitHub</a>, <a href="https://www.linkedin.com/in/noah-cardoso">LinkedIn</a></dd></div>
@@ -56,33 +56,34 @@
   </div>
 </section>
 
-<!-- DEMO: runs specgen.js in the browser -->
-<section class="demo" id="demo" aria-labelledby="demo-h">
-  <div class="wrap demo-head">
-    <h2 id="demo-h">Here's one of the generators</h2>
-    <p>SpecGen reads a short description of some data and writes the Java files a web app needs to store it. Edit the spec, or give it something broken and see what it says.</p>
+<!-- CHITCHAT: demo runs from chitchat.js -->
+<section class="chat wrap" id="projects">
+  <h2>Try ChitChat, a real-time chat app</h2>
+  <div class="two">
+    <p>It has private and group chats, notifications and typing indicators. The front end is React. The back end is Node and Express, with Socket.IO for live messages and PostgreSQL for storage.</p>
+    <p>Type in one window and watch the other. Then have someone leave the chat and send them a message.</p>
   </div>
-  <div class="wrap">
-    <noscript><p>The demo needs JavaScript. <a href="https://github.com/NoahCardoso/SpecGen">SpecGen's code is on GitHub.</a></p></noscript>
-    <div class="presets" role="group" aria-label="Example specs">
-      <button type="button" data-preset="ok" aria-pressed="true">A good spec</button>
-      <button type="button" data-preset="keys" aria-pressed="false">Two primary keys</button>
-      <button type="button" data-preset="type" aria-pressed="false">A type that doesn't exist</button>
-      <button type="button" data-preset="made-up" aria-pressed="false">A setting an AI might invent</button>
-    </div>
-    <div class="machine">
-      <div class="pane">
-        <label for="spec">What you write</label>
-        <textarea id="spec" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
-      </div>
-      <div class="pane out">
-        <div class="files" id="files" role="group" aria-label="Generated files"></div>
-        <pre id="code" tabindex="0" aria-label="Generated Java"></pre>
-        <p id="error" role="status" hidden></p>
+    <div class="chat-demo">
+      <div class="screen" id="chat-guest"></div>
+      <div class="screen" id="chat-alex"></div>
+      <div class="server">
+        <p class="chat-head"><b>Server log</b></p>
+        <ul id="wire" tabindex="0" aria-label="Events passing through the server"></ul>
       </div>
     </div>
-    <p class="note"><span id="tally"></span> This page runs a JavaScript copy of the templates and checks. <a href="https://github.com/NoahCardoso/SpecGen">The real one is a Java API.</a></p>
-  </div>
+    <noscript><img src="images/chitchat-typing.webp" width="1512" height="487" alt="Two ChitChat windows showing the same conversation from each person's side."></noscript>
+    <p class="note">This page has no server, so a short script passes the events along. <a href="images/chitchat-typing.webp">See the real interface</a> or <a href="https://github.com/NoahCardoso/ChitChat">read the code on GitHub</a>.</p>
+</section>
+
+<!-- LAYERS -->
+<section class="layers wrap">
+  <h2>What I've done at each layer</h2>
+  <dl>
+    <div><dt>Interface</dt><dd>React at Pillar To Post and in ChitChat. A brand search with autocomplete and infinite scroll that replaced a static dropdown. Simple screens so people who don't code could run my scripts themselves.</dd></div>
+    <div><dt>Server</dt><dd>Django features and endpoints at Pillar To Post. A Node and Express API with live messaging in ChitChat. A Spring Boot API in SpecGen.</dd></div>
+    <div><dt>Database</dt><dd>PostgreSQL at Pillar To Post and in ChitChat, where I skipped the ORM and wrote the SQL. Scripts that sync local databases with production and staging data on AWS.</dd></div>
+    <div><dt>Testing</dt><dd>Python test suites for APIs and data pipelines, and integration tests between Salesforce and HubSpot. I started there as a tester.</dd></div>
+  </dl>
 </section>
 
 <!-- WHY ME -->
@@ -93,15 +94,13 @@
       <p class="lead">I use AI. It's good at writing code once somebody knows what to ask for. Here's some of what I did at work that didn't start with a prompt.</p>
 
       <h3>I got QA several days a month back</h3>
-      <p>Someone in QA at Pillar To Post was checking by hand that entries had uploaded with the right status. It took them several days, every month. I wrote a Python script that does it in minutes. AI could probably have written the script, but it wasn't going to notice how that person was spending their week.</p>
+      <p>Someone in QA at Pillar To Post was checking by hand that entries had uploaded with the right status. It took them several days, every month. I wrote a Python script that does it in minutes. AI could probably have written the script, but somebody still had to see that the job was worth automating.</p>
+
+      <h3>I built tools people could use without me</h3>
+      <p>Getting data out used to mean putting in a request for someone to pull it. I built export pages so staff could get their own reports. I also put screens on my scripts and wrote the user guides, so nobody had to open a terminal.</p>
 
       <h3>I found a bad sync between Salesforce and HubSpot</h3>
       <p>Records moving between the two weren't using the proper relations, so a customer could have ended up with missing or out-of-date data. I found it while testing the integration.</p>
-
-      <h3>I've cleaned up after a model, too</h3>
-      <p>I connected SpecGen to one of IBM's Granite models so you could describe your data in plain English. It kept inventing settings that don't exist. I tightened the prompt, and its output still goes through the same checks as the demo above. That version isn't on GitHub yet.</p>
-
-      <p class="kicker">If all you need is boilerplate, use a generator. <a href="#demo">I can recommend one.</a></p>
     </div>
   </div>
 </section>
@@ -114,7 +113,7 @@
       <p class="when">Feb to Aug 2026</p>
       <div>
         <h3>Full Stack Software Developer, Pillar To Post Home Inspectors</h3>
-        <p>Built Django features from the first conversation with stakeholders through to QA: export tools that let staff pull their own reports, a batch lookup page for inspections, and a brand search that replaced an old static dropdown.</p>
+        <p>Worked with stakeholders to define features for their customer data tools, then built them in Django and tested them before release. That included self-service exports, a batch lookup page for inspections, and the new brand search.</p>
       </div>
     </li>
     <li>
@@ -135,7 +134,7 @@
       <p class="when">May to Aug 2024</p>
       <div>
         <h3>Software Developer, McMaster University</h3>
-        <p>Research job on Drasil, a code generator written in Haskell. Added sets, merged its separate integer and real arithmetic operators across 62 files, added static analysis to the build, and made a research poster.</p>
+        <p>Research job on Drasil, an open-source Haskell project. I made 180 commits in one summer, including <a href="https://github.com/JacquesCarette/Drasil/pull/3878">a new feature across six programming languages</a> and a refactor across 62 files.</p>
       </div>
     </li>
     <li>
@@ -148,56 +147,48 @@
   </ol>
 </section>
 
-<!-- WORK -->
-<section class="work wrap" id="work">
+<!-- 60 EMAILS -->
+<section class="work wrap">
   <h2>It took 60 emails to get my first software job</h2>
   <div class="emails">
     <div class="ats" id="ats" role="img" aria-label="Sixty at signs, one per email. Six are lit for replies, and one is boxed for the job."></div>
     <p>In first year I emailed more than 60 computer science professors about their research. About six wrote back, two interviewed me, and Dr. Spencer Smith hired me for the summer to work on Drasil.</p>
   </div>
+</section>
 
-  <article class="drasil">
-    <h3>Drasil: 180 commits in one summer</h3>
-    <div class="two">
-      <div>
-        <p>Drasil is an open-source Haskell project at McMaster that generates scientific software and its documentation from one description of the problem. I added a set type to its code generator for six languages: Python, Java, C#, C++, Swift and Julia.</p>
-        <p>Every commit is public, including the one where the whole message is "Explosions".</p>
-        <p><a href="https://github.com/JacquesCarette/Drasil/pull/3878">See the main pull request</a></p>
+<!-- SPECGEN: demo runs from specgen.js -->
+<section class="demo" id="demo" aria-labelledby="demo-h">
+  <div class="wrap demo-head">
+    <h2 id="demo-h">SpecGen sets up the back end for you</h2>
+    <p>Starting a Spring Boot project means writing the same files again and again, so I built an API that does it. Describe your data and it writes the Java. Try a broken one to see it catch the mistake.</p>
+  </div>
+  <div class="wrap">
+    <noscript><p>The demo needs JavaScript. <a href="https://github.com/NoahCardoso/SpecGen">SpecGen's code is on GitHub.</a></p></noscript>
+    <div class="presets" role="group" aria-label="Example specs">
+      <button type="button" data-preset="ok" aria-pressed="true">A good spec</button>
+      <span>Broken on purpose:</span>
+      <button type="button" data-preset="keys" aria-pressed="false">Two primary keys</button>
+      <button type="button" data-preset="type" aria-pressed="false">A type that doesn't exist</button>
+      <button type="button" data-preset="made-up" aria-pressed="false">A setting an AI might invent</button>
+    </div>
+    <div class="machine">
+      <div class="pane">
+        <label for="spec">What you write</label>
+        <textarea id="spec" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
       </div>
-      <div class="log">
-        <div id="weeks" role="group" aria-label="Noah's commits by week, summer 2024. Use the arrow keys to move between them."></div>
-        <p id="commit"></p>
-        <p class="note">Each square is a commit. Hollow ones I labelled "WIP". Click one to keep it.</p>
-      </div>
-    </div>
-    <div class="fix">
-      <p>My favourite fix is one character. In Julia, <code>union</code> returns a new set and <code>union!</code> changes the one you have. I generated the wrong one, which would have run fine and lost the result. I caught it <a href="https://github.com/JacquesCarette/Drasil/commit/02ffefad96a9b757cd9ecf5e087baa2f5c8bfb80">about three minutes later</a>.</p>
-      <pre class="diff"><del>- setUnion a b = funcApp "union" void [a, b]</del><ins>+ setUnion a b = funcApp "union!" void [a, b]</ins></pre>
-    </div>
-  </article>
-
-  <article class="chat">
-    <h3>ChitChat</h3>
-    <div class="two">
-      <p>A real-time chat app with private and group conversations, notifications and typing indicators. React on the front, Node and Express on the back, Socket.IO for the live messages, and PostgreSQL with the SQL written by hand.</p>
-      <p>Type in one window and watch the other. Then have someone leave the chat and send them a message.</p>
-    </div>
-    <div class="chat-demo">
-      <div class="screen" id="chat-guest"></div>
-      <div class="screen" id="chat-alex"></div>
-      <div class="server">
-        <p class="chat-head"><b>Server log</b></p>
-        <ul id="wire" tabindex="0" aria-label="Events passing through the server"></ul>
+      <div class="pane out">
+        <div class="files" id="files" role="group" aria-label="Generated files"></div>
+        <pre id="code" tabindex="0" aria-label="Generated Java"></pre>
+        <div id="error" role="status" hidden><p>SpecGen rejected this spec, so it wrote no files. The reason it gave:</p><p id="reason"></p></div>
       </div>
     </div>
-    <noscript><img src="images/chitchat-typing.webp" width="1512" height="487" alt="Two ChitChat windows showing the same conversation from each person's side."></noscript>
-    <p class="note">This page has no server, so a short script passes the events along. <a href="images/chitchat-typing.webp">See the real interface</a> or <a href="https://github.com/NoahCardoso/ChitChat">read the code on GitHub</a>.</p>
-  </article>
+    <p class="note"><span id="tally"></span> This page runs a JavaScript copy of the templates and checks. <a href="https://github.com/NoahCardoso/SpecGen">The real one is a Java API.</a></p>
+  </div>
 </section>
 
 <!-- CONTACT -->
 <section class="contact wrap" id="contact">
-  <h2>If you're hiring for summer 2027, I'd like to hear about it.</h2>
+  <h2>Hiring for summer 2027, or building something? I'd like to hear about it.</h2>
   <p class="big"><a href="mailto:ncardoso20@outlook.com">ncardoso20<wbr>@outlook.com</a></p>
   <p><a href="resume.pdf">Resume</a> <a href="https://www.linkedin.com/in/noah-cardoso">LinkedIn</a> <a href="https://github.com/NoahCardoso">GitHub</a></p>
 </section>
@@ -206,7 +197,6 @@
 
 <script src="js-yaml.min.js"></script>
 <script src="specgen.js"></script>
-<script src="commits.js"></script>
 <script src="chitchat.js"></script>
 <script src="site.js"></script>
 </body>
